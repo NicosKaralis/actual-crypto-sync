@@ -17,6 +17,12 @@
       "groupName": "Node.js"
     },
     {
+      "description": "A new Node.js version waits 3 days, so that asdf's node-build has its definition before .nvmrc asks for it. Digest updates of the same version don't wait",
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
       "description": "@actual-app/api and the actual-server image (dev stack, e2e) move together, with the Actual version in the README",
       "matchPackageNames": [
         "@actual-app/api",
@@ -73,6 +79,14 @@
     }
   ],
   "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The schema URL in biome.json, so that it moves with the @biomejs/biome package (the Biome group)",
+      "managerFilePatterns": ["/^biome\\.jsonc?$/"],
+      "matchStrings": ["biomejs\\.dev/schemas/(?<currentValue>\\d+\\.\\d+\\.\\d+)/schema\\.json"],
+      "depNameTemplate": "@biomejs/biome",
+      "datasourceTemplate": "npm"
+    },
     {
       "customType": "regex",
       "description": "Runner labels in job matrices (runner: ubuntu-24.04, ubuntu-24.04-arm), which the github-actions manager only reads from runs-on",
