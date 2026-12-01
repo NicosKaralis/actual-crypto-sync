@@ -75,7 +75,10 @@ jobs:
           # The subjects of the commits since the last release, without the merge commits.
           # The grep then drops the Actual updates, the ci: commits and the chore(deps): commits.
           # More commits than the compare API returns can't be an Actual-only release.
-          allowed='^(fix\(deps\): update actual( |$)|ci(\([^)]*\))?:|chore\(deps\):)'
+          # Renovate groups the Actual updates as "update actual", but it opens a PR for each
+          # package when they reach the minimum release age in different runs.
+          actual='fix\(deps\): update (actual|actualbudget/actual-server .*|dependency @actual-app/api .*)'
+          allowed="^($actual( |$)|ci(\([^)]*\))?:|chore\(deps\):)"
           others=$(gh api "repos/$GH_REPO/compare/$last...$SHA" --jq '
             if .total_commits > (.commits | length) then "too many commits"
             else .commits[] | select(.parents | length == 1) | .commit.message | split("\n")[0]
