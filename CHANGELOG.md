@@ -2,17 +2,21 @@
 
 ## [1.2.3](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.2...v1.2.3) (2026-12-01)
 
+This release recommends Actual API keys for the login. New end-to-end tests run the tool with real API keys against Actual server 26.12.0, the first version with API keys. Tested with Actual server 26.12.0.
 
 ### Bug Fixes
 
-* name 26.12.0 in the API key errors ([d2e9dea](https://github.com/NicosKaralis/actual-crypto-sync/commit/d2e9deabc2c42facf24656bcf4415e09184ff4c3)), closes [#116](https://github.com/NicosKaralis/actual-crypto-sync/issues/116)
-* test and recommend Actual API keys ([b561466](https://github.com/NicosKaralis/actual-crypto-sync/commit/b561466dc3f6ec6c106c1d8f277e491f4e9b8375))
-
+- **API key errors:** a rejected API key said that the server may be older than API keys, "26.11.0 has none". The message now names Actual server 26.12.0 as the first version with API keys. An API key for another budget gave `budget <sync id> not found or not shared with this user`. Now the message tells you that the API key was not created for that budget. ([#117](https://github.com/NicosKaralis/actual-crypto-sync/pull/117), [d2e9dea](https://github.com/NicosKaralis/actual-crypto-sync/commit/d2e9deabc2c42facf24656bcf4415e09184ff4c3))
 
 ### Documentation
 
-* recommend API keys on Actual server 26.12.0 or later ([260dbbd](https://github.com/NicosKaralis/actual-crypto-sync/commit/260dbbdba40efdfb21180171b6a85a2c54e8ef6c))
-* remove Actual API keys from the roadmap ([c3ed45e](https://github.com/NicosKaralis/actual-crypto-sync/commit/c3ed45e3e357af80d77f0fbd61f5af6b6c1818cc))
+- **API keys are the recommended login:** on Actual server 26.12.0 or later, use `api_key`. A key opens only the budgets that you created it for, and you can revoke it. On older servers, use `session` or `password`. The examples in `config.example.yml`, the README and the docs now use `api_key`. See [Authentication](https://github.com/NicosKaralis/actual-crypto-sync/blob/main/docs/authentication.md). ([#117](https://github.com/NicosKaralis/actual-crypto-sync/pull/117), [260dbbd](https://github.com/NicosKaralis/actual-crypto-sync/commit/260dbbdba40efdfb21180171b6a85a2c54e8ef6c))
+
+### Image and releases
+
+- **Node.js 26.14.0:** the image now uses Node.js 26.14.0. It used 26.13.1. ([#103](https://github.com/NicosKaralis/actual-crypto-sync/pull/103), [#104](https://github.com/NicosKaralis/actual-crypto-sync/pull/104), [90a9e58](https://github.com/NicosKaralis/actual-crypto-sync/commit/90a9e58d737fe587f95d0955f38279b1f44a3bbf), [4d04098](https://github.com/NicosKaralis/actual-crypto-sync/commit/4d0409849591337ad6f5f9fa781065991c956bba))
+
+See the [README](https://github.com/NicosKaralis/actual-crypto-sync#readme) to get started, and the [docs](https://github.com/NicosKaralis/actual-crypto-sync/tree/main/docs) for each setting.
 
 ## [1.2.2](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.1...v1.2.2) (2026-12-01)
 
