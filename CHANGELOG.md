@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.2](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.1...v1.2.2) (2026-12-01)
+
+This release moves the tool to Actual 26.12.0. Tested with Actual server 26.12.0.
+
+### Bug Fixes
+
+- **Actual 26.12.0:** the tool now uses `@actual-app/api` 26.12.0, the API of Actual 26.12.0. The end-to-end tests and the development stack now run Actual server 26.12.0. ([#108](https://github.com/NicosKaralis/actual-crypto-sync/pull/108), [#110](https://github.com/NicosKaralis/actual-crypto-sync/pull/110), [f6fd6f8](https://github.com/NicosKaralis/actual-crypto-sync/commit/f6fd6f85870364513b41844b62d30f786e2e1597), [21bc85e](https://github.com/NicosKaralis/actual-crypto-sync/commit/21bc85e1802dc2f84427fc6df90e6dcbd97fe8e0))
+
+### Image and releases
+
+- **Node.js base image:** the image uses a newer build of the Node.js 26.13.1 base image. The Node.js version does not change. ([c7f1bdf](https://github.com/NicosKaralis/actual-crypto-sync/commit/c7f1bdf340d3b4eb1aca7754135245ca87ee7830), [cc43e56](https://github.com/NicosKaralis/actual-crypto-sync/commit/cc43e5693b0aefab2d260bac085b2f73c9668f32))
+
+See the [README](https://github.com/NicosKaralis/actual-crypto-sync#readme) to get started, and the [docs](https://github.com/NicosKaralis/actual-crypto-sync/tree/main/docs) for each setting.
+
 ## [1.2.1](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.0...v1.2.1) (2026-11-24)
 
 This release makes each sync transaction tell which wallet and coin it comes from. Tested with Actual server 26.11.0.
