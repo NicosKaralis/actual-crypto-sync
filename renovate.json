@@ -8,6 +8,7 @@
     ":semanticCommits"
   ],
   "baseBranchPatterns": ["develop", "main"],
+  "ignorePaths": ["**/node_modules/**", "**/bower_components/**", "**/vendor/**", "**/examples/**"],
   "labels": ["dependencies"],
   "packageRules": [
     {
@@ -30,7 +31,7 @@
       "enabled": false
     },
     {
-      "description": "Each new Actual version goes straight to main as a fix, so Release Please releases it as a patch version. Renovate opens the PR once the version is 1 day old, and merges it when the checks pass",
+      "description": "Each new Actual version goes straight to main as a fix, so Release Please releases it as a patch version. Renovate opens the PR once the version is 3 hours old, and merges it when the checks pass",
       "matchBaseBranches": ["main"],
       "matchPackageNames": [
         "@actual-app/api",
@@ -40,7 +41,7 @@
       "enabled": true,
       "automerge": true,
       "automergeStrategy": "merge-commit",
-      "minimumReleaseAge": "1 day",
+      "minimumReleaseAge": "3 hours",
       "internalChecksFilter": "strict",
       "semanticCommitType": "fix",
       "semanticCommitScope": "deps"

@@ -57,8 +57,9 @@ jobs:
           manifest-file: .release-please-manifest.json
           skip-github-release: true
       # A release of nothing but Renovate's Actual updates merges by itself once its checks pass,
-      # so each new Actual version becomes a patch release. Any other release waits for the
-      # maintainer.
+      # so each new Actual version becomes a patch release. The release can also have ci: commits,
+      # which change only CI and the Renovate config, and Renovate's other dependency updates
+      # (chore(deps):), which passed the same checks. Any other release waits for the maintainer.
       - name: Auto-merge an Actual-only release
         if: steps.pr.outputs.prs_created == 'true'
         env:
@@ -72,11 +73,13 @@ jobs:
           pr=$(jq -r .number <<< "$PR_JSON")
           last=$(gh release view --json tagName --jq .tagName)
           # The subjects of the commits since the last release, without the merge commits.
+          # The grep then drops the Actual updates, the ci: commits and the chore(deps): commits.
           # More commits than the compare API returns can't be an Actual-only release.
+          allowed='^(fix\(deps\): update actual( |$)|ci(\([^)]*\))?:|chore\(deps\):)'
           others=$(gh api "repos/$GH_REPO/compare/$last...$SHA" --jq '
             if .total_commits > (.commits | length) then "too many commits"
             else .commits[] | select(.parents | length == 1) | .commit.message | split("\n")[0]
-            end' | grep -Eiv '^fix\(deps\): update actual( |$)' || true)
+            end' | grep -Eiv "$allowed" || true)
           if [ -n "$others" ]; then
             echo "The release has more than Actual updates, so the maintainer merges it:"
             echo "$others"

@@ -13,7 +13,7 @@
   <a href="https://github.com/NicosKaralis/actual-crypto-sync/actions/workflows/ci.yml"><img src="https://github.com/NicosKaralis/actual-crypto-sync/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
   <a href="https://github.com/NicosKaralis/actual-crypto-sync/actions/workflows/live.yml"><img src="https://github.com/NicosKaralis/actual-crypto-sync/actions/workflows/live.yml/badge.svg?branch=main" alt="Live checks" /></a>
   <a href="https://github.com/NicosKaralis/actual-crypto-sync/releases/latest"><img src="https://img.shields.io/github/v/release/NicosKaralis/actual-crypto-sync?sort=semver" alt="Latest release" /></a>
-  <a href="https://actualbudget.org"><img src="https://img.shields.io/badge/Actual-26.11.0-8719e0" alt="Actual server 26.11.0" /></a>
+  <a href="https://actualbudget.org"><img src="https://img.shields.io/badge/Actual-26.12.0-8719e0" alt="Actual server 26.12.0" /></a>
   <a href="https://github.com/NicosKaralis/actual-crypto-sync/blob/main/LICENSE"><img src="https://img.shields.io/github/license/NicosKaralis/actual-crypto-sync" alt="MIT license" /></a>
 </p>
 <p align="center">
@@ -56,7 +56,7 @@ To ask for a new [chain](https://github.com/NicosKaralis/actual-crypto-sync/issu
 - This project is not affiliated with Actual Budget.
 - It is not financial advice.
 - It writes to your budget. Back up your budget first. Then start with `--dry-run`: the tool shows what it will do and writes nothing.
-- It is tested with Actual server **26.11.0**. Other versions can work, but they are not tested.
+- It is tested with Actual server **26.12.0**. Other versions can work, but they are not tested.
 
 ### Privacy and data
 
