@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.2](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.1...v1.2.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update actualbudget/actual-server docker tag to v26.12.0 ([f6fd6f8](https://github.com/NicosKaralis/actual-crypto-sync/commit/f6fd6f85870364513b41844b62d30f786e2e1597))
+* **deps:** update actualbudget/actual-server docker tag to v26.12.0 ([#108](https://github.com/NicosKaralis/actual-crypto-sync/issues/108)) ([57b27d1](https://github.com/NicosKaralis/actual-crypto-sync/commit/57b27d1f2e5dd5c0495158f205b088bc15438116))
+* **deps:** update actualbudget/actual-server docker tag to v26.12.0 (main) ([57b27d1](https://github.com/NicosKaralis/actual-crypto-sync/commit/57b27d1f2e5dd5c0495158f205b088bc15438116))
+* **deps:** update dependency @actual-app/api to v26.12.0 ([21bc85e](https://github.com/NicosKaralis/actual-crypto-sync/commit/21bc85e1802dc2f84427fc6df90e6dcbd97fe8e0))
+* **deps:** update dependency @actual-app/api to v26.12.0 ([#110](https://github.com/NicosKaralis/actual-crypto-sync/issues/110)) ([3319f93](https://github.com/NicosKaralis/actual-crypto-sync/commit/3319f93647eaa6a9be5438973b5f65c753d8897f))
+* **deps:** update dependency @actual-app/api to v26.12.0 (main) ([3319f93](https://github.com/NicosKaralis/actual-crypto-sync/commit/3319f93647eaa6a9be5438973b5f65c753d8897f))
+
 ## [1.2.1](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.0...v1.2.1) (2026-11-24)
 
 This release makes each sync transaction tell which wallet and coin it comes from. Tested with Actual server 26.11.0.
