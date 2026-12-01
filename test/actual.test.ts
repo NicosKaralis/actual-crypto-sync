@@ -169,7 +169,7 @@ describe('openBudget', () => {
       'a rejected API key',
       { kind: 'apiKey', key: SECRET },
       apiError('Authentication failed: invalid or expired session token', 'token-expired'),
-      'API key rejected; it may be revoked, or the server may be older than API keys (26.11.0 has none) (docs/authentication.md)',
+      'API key rejected; it may be revoked, or the server may be older than 26.12.0, the first version with API keys (docs/authentication.md)',
     ],
     [
       'a server it cannot reach',
@@ -230,6 +230,20 @@ describe('openBudget', () => {
       thrown.message,
       'budget budget-sync-id not found or not shared with this user (docs/authentication.md)',
     );
+  });
+
+  test('a budget that the API key was not created for', async () => {
+    const { api } = fakeApi({
+      downloadBudget: async () => {
+        throw apiError('Budget "budget-sync-id" not found. Check the sync id', 'budget-not-found');
+      },
+    });
+    const thrown = await rejection(openBudget(api, options({ kind: 'apiKey', key: SECRET })));
+    assert.equal(
+      thrown.message,
+      'budget budget-sync-id not found, or the API key was not created for it (docs/authentication.md)',
+    );
+    assert.ok(!JSON.stringify({ ...thrown, message: thrown.message }).includes(SECRET));
   });
 
   test('another download error keeps only its code', async () => {

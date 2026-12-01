@@ -25,9 +25,9 @@ actual:
   server_url: http://actual:5006               # the Actual server, as the program reaches it
   sync_id: ${ACTUAL_BUDGET_SYNC_ID}            # Settings > Advanced > Sync ID in Actual
   auth:                                        # exactly one of the three, always as ${VAR}; see docs/authentication.md
-    session: ${ACTUAL_SESSION_TOKEN}           # a token from a login (password or OpenID)
+    api_key: ${ACTUAL_API_KEY}                 # an API key; Actual server 26.12.0 or later (recommended)
+    # session: ${ACTUAL_SESSION_TOKEN}         # a token from a login (password or OpenID), for older servers
     # password: ${ACTUAL_PASSWORD}             # the server password, single-user servers
-    # api_key: ${ACTUAL_API_KEY}               # servers newer than 26.11.0
   # encryption_password: ${ACTUAL_ENCRYPTION_PASSWORD}  # budget encryption, not login; only for end-to-end encrypted budgets
 
 prices:

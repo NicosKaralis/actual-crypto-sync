@@ -925,12 +925,12 @@ describe('config.example.yml', () => {
     // The real registries, as the tool loads it.
     const config = loadConfig(text, {
       ACTUAL_BUDGET_SYNC_ID: ENV.SYNC_ID,
-      ACTUAL_SESSION_TOKEN: SESSION,
+      ACTUAL_API_KEY: API_KEY,
       TRON_WALLET_ADDRESS: TRON_WALLET,
       BTC_ADDRESS: BTC_WALLET,
       ETH_ADDRESS: ETH_WALLET,
     });
-    assert.deepEqual(config.actual.auth, { kind: 'session', token: SESSION });
+    assert.deepEqual(config.actual.auth, { kind: 'apiKey', key: API_KEY });
     assert.equal(config.prices.currency, 'eur');
     assert.deepEqual(
       config.accounts.map((a) => [a.name, a.chain, a.token.symbol, a.wallets[0]?.address]),

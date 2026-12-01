@@ -119,7 +119,7 @@ data:
       server_url: http://actual.actual.svc.cluster.local:5006
       sync_id: ${ACTUAL_BUDGET_SYNC_ID}
       auth:
-        session: ${ACTUAL_SESSION_TOKEN}
+        api_key: ${ACTUAL_API_KEY}
     prices:
       currency: eur
       providers: coingecko
@@ -139,7 +139,7 @@ metadata:
   name: actual-crypto-sync
 stringData:
   ACTUAL_BUDGET_SYNC_ID: "..."
-  ACTUAL_SESSION_TOKEN: "..."
+  ACTUAL_API_KEY: "..."
   TRON_WALLET_ADDRESS: TC9F6tRXT1gRv3hdFv35sGkFe5P2EdR2MJ
 ---
 apiVersion: batch/v1

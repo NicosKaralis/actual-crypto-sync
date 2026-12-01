@@ -2,27 +2,41 @@
 
 actual-crypto-sync logs in to your Actual server to download and change your budget. This page tells you which login method to use, how to get its secret, and how to fix login errors.
 
-This page describes the logins of Actual server **26.11.0**. The tool follows each new Actual version with a patch release. When a new server version changes how logins work, this page changes too.
+This page describes the logins of Actual server **26.12.0**. The tool follows each new Actual version with a patch release. When a new server version changes how logins work, this page changes too.
 
 The config sets exactly one method under `actual.auth`, always as a `${VAR}` reference:
 
 ```yaml
 actual:
   auth:
-    session: ${ACTUAL_SESSION_TOKEN}
+    api_key: ${ACTUAL_API_KEY}
+    # session: ${ACTUAL_SESSION_TOKEN}
     # password: ${ACTUAL_PASSWORD}
-    # api_key: ${ACTUAL_API_KEY}
 ```
 
 ## Which method to use
 
-| Your server                                 | Method                                                               |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| One user, password login                    | `password`, or `session` to keep the password out of your scheduler. |
-| OpenID, or more than one user               | `session`, with a dedicated user for the tool.                       |
-| A server with API keys (newer than 26.11.0) | `api_key`.                                                           |
+| Your server                                    | Method                                                               |
+| ---------------------------------------------- | -------------------------------------------------------------------- |
+| Actual server 26.12.0 or later                 | `api_key`. This is the recommended method.                           |
+| An older server, one user, password login      | `password`, or `session` to keep the password out of your scheduler. |
+| An older server, OpenID, or more than one user | `session`, with a dedicated user for the tool.                       |
+
+Use `api_key` when your server has API keys. A key opens only the budgets that you created it for. You can revoke the key, and no login changes.
 
 `encryption_password` is not a login method. It decrypts a budget with end-to-end encryption, after the login. See [docs/configuration.md](configuration.md#encryption_password).
+
+## `api_key`
+
+Actual server 26.12.0 is the first version with API keys. An older server does not know them and refuses them.
+
+1. In Actual, open the settings and create an API key for the budget that the tool syncs.
+2. Copy the key. Actual shows it one time only.
+3. Store the key as a secret, for example in a Kubernetes Secret or an env file. Set `auth.api_key: ${ACTUAL_API_KEY}`.
+
+A key starts with `actual_` and has 43 more characters. A key opens only the budgets that you created it for. It has the access of the user that created it. It stops working when you revoke it, or when its user loses access to the budget.
+
+On a server with more than one user, create the key as a dedicated user for the tool. Share only the budget that the tool syncs with that user.
 
 ## `password`
 
@@ -92,18 +106,6 @@ The token also stops working when:
 
 To replace the token, log in again and update the secret. To stop the tool, disable its user in Actual.
 
-## `api_key`
-
-Actual server versions after 26.11.0 have API keys. A 26.11.0 server does not know them and refuses them.
-
-On a server with API keys:
-
-1. In Actual, open the settings and create an API key for the budget that the tool syncs.
-2. Copy the key. Actual shows it one time only.
-3. Store the key as a secret. Set `auth.api_key: ${ACTUAL_API_KEY}`.
-
-A key starts with `actual_` and has 43 more characters. A key opens only the budgets that you created it for. It stops working when you revoke it, or when its user loses access to the budget.
-
 ## Security notes
 
 - A session token or an API key has the access of its user. Share only the budget that the tool syncs with the dedicated user.
@@ -115,17 +117,18 @@ A key starts with `actual_` and has 43 more characters. A key opens only the bud
 
 The login errors and the budget-not-found error end with `(docs/authentication.md)`. Search this page for the start of the message.
 
-| Error                                                                                              | Cause and fix                                                                                                                |
-| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `can't reach the Actual server at <url>`                                                           | The tool cannot connect to `actual.server_url`. Check the URL, and that the tool can reach the server from where it runs.    |
-| `session token rejected or expired; log in again and replace it`                                   | The session ended: a log out, a disabled user, an expiry, or OpenID turned on or off. Get a new token and update the secret. |
-| `password rejected`                                                                                | The server password is wrong.                                                                                                |
-| `password login isn't available on this server (it may use OpenID only); use auth.session`         | The server started with OpenID, or `ACTUAL_ALLOWED_LOGIN_METHODS` does not include `password`. Use `session`.                |
-| `API key rejected; it may be revoked, or the server may be older than API keys (26.11.0 has none)` | Someone revoked the key, or it lost its access. Or the server does not have API keys: on 26.11.0, use `session`.             |
-| `login failed (<code>)`                                                                            | Another login error. The code comes from the server.                                                                         |
-| `budget <sync id> not found or not shared with this user`                                          | Check `actual.sync_id`. With a dedicated user, share the budget with that user.                                              |
-| `can't download budget <sync id> (<code>)`                                                         | The download failed. For an encrypted budget, check `encryption_password`.                                                   |
-| `can't use the data directory <dir> (<code>); set ACTUAL_DATA_DIR to a writable directory`         | The tool cannot write its copy of the budget. Mount a writable volume, or set `ACTUAL_DATA_DIR`.                             |
+| Error                                                                                                           | Cause and fix                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `can't reach the Actual server at <url>`                                                                        | The tool cannot connect to `actual.server_url`. Check the URL, and that the tool can reach the server from where it runs.             |
+| `session token rejected or expired; log in again and replace it`                                                | The session ended: a log out, a disabled user, an expiry, or OpenID turned on or off. Get a new token and update the secret.          |
+| `password rejected`                                                                                             | The server password is wrong.                                                                                                         |
+| `password login isn't available on this server (it may use OpenID only); use auth.session`                      | The server started with OpenID, or `ACTUAL_ALLOWED_LOGIN_METHODS` does not include `password`. Use `session`.                         |
+| `API key rejected; it may be revoked, or the server may be older than 26.12.0, the first version with API keys` | Someone revoked the key, or its user lost access to the budget. Create a new key. Or the server is older than 26.12.0: use `session`. |
+| `login failed (<code>)`                                                                                         | Another login error. The code comes from the server.                                                                                  |
+| `budget <sync id> not found or not shared with this user`                                                       | Check `actual.sync_id`. With a dedicated user, share the budget with that user.                                                       |
+| `budget <sync id> not found, or the API key was not created for it`                                             | Check `actual.sync_id`. Check that you created the API key for this budget. If not, create a new key for it.                          |
+| `can't download budget <sync id> (<code>)`                                                                      | The download failed. For an encrypted budget, check `encryption_password`.                                                            |
+| `can't use the data directory <dir> (<code>); set ACTUAL_DATA_DIR to a writable directory`                      | The tool cannot write its copy of the budget. Mount a writable volume, or set `ACTUAL_DATA_DIR`.                                      |
 
 The config check finds these errors before the login:
 

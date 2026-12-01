@@ -139,10 +139,12 @@ export async function openBudget(api: ActualApi, options: OpenBudgetOptions): Pr
     await api.shutdown().catch(() => {});
     const code = errorCode(error);
     if (code === 'budget-not-found') {
-      throw new ActualError(
-        `budget ${syncId} not found or not shared with this user ${DOCS}`,
-        code,
-      );
+      // An API key reaches only the budgets it was created for.
+      const why =
+        auth.kind === 'apiKey'
+          ? ', or the API key was not created for it'
+          : ' or not shared with this user';
+      throw new ActualError(`budget ${syncId} not found${why} ${DOCS}`, code);
     }
     throw new ActualError(`can't download budget ${syncId} (${code ?? 'unknown error'})`, code);
   }
@@ -174,7 +176,7 @@ function loginError(auth: ActualAuth, serverURL: string, error: unknown): Actual
   }
   if (code === 'token-expired' && auth.kind === 'apiKey') {
     return new ActualError(
-      `API key rejected; it may be revoked, or the server may be older than API keys (26.11.0 has none) ${DOCS}`,
+      `API key rejected; it may be revoked, or the server may be older than 26.12.0, the first version with API keys ${DOCS}`,
       code,
     );
   }
