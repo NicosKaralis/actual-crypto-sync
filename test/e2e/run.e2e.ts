@@ -8,7 +8,7 @@
 
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { env as processEnv } from 'node:process';
@@ -46,6 +46,8 @@ const DAY2 = new Date(2026, 10, 21, 9);
 const DAY3 = new Date(2026, 10, 22, 9);
 // A day of its own for the reconciled test, after the tests that sync DAY2 again.
 const DAY4 = new Date(2026, 10, 23, 9);
+// A day of its own for the API key tests, after the reconciled test.
+const DAY5 = new Date(2026, 10, 24, 9);
 
 const api: ActualApi = await import('@actual-app/api');
 // The whole module, for what the tool itself never does, such as reconciling.
@@ -79,13 +81,11 @@ async function sync({
   dryRun?: boolean;
   extraEnv?: Record<string, string>;
   editConfig?: (text: string) => string;
-}): Promise<{ code: number; entries: Entry[]; output: string }> {
+}): Promise<{ code: number; entries: Entry[]; output: string; spans: string }> {
   const lines: string[] = [];
   const log = createLog({ format: 'json', write: (line) => lines.push(line) });
-  const telemetry = startTelemetry({
-    spanExporter: new InMemorySpanExporter(),
-    instrumentFetch: false,
-  });
+  const spanExporter = new InMemorySpanExporter();
+  const telemetry = startTelemetry({ spanExporter, instrumentFetch: false });
   try {
     const code = await run({
       readConfig: () =>
@@ -105,6 +105,12 @@ async function sync({
       code,
       entries: lines.map((line) => JSON.parse(line) as Entry),
       output: lines.join(''),
+      // What an exporter would send. Read before the shutdown, which clears it.
+      spans: JSON.stringify(
+        spanExporter
+          .getFinishedSpans()
+          .map((span) => [span.name, span.attributes, span.events, span.status]),
+      ),
     };
   } finally {
     await telemetry.shutdown();
@@ -164,6 +170,60 @@ async function reconcile(accountName: string, date: string): Promise<void> {
     await api.sync();
   } finally {
     await api.shutdown();
+  }
+}
+
+/** The config with `auth.api_key: ${ACTUAL_API_KEY}` in place of the session token. */
+function withApiKey(text: string): string {
+  const edited = text.replace('session: ${ACTUAL_SESSION_TOKEN}', 'api_key: ${ACTUAL_API_KEY}');
+  assert.notEqual(edited, text, 'the e2e config logs in with a session token');
+  return edited;
+}
+
+/** A call to the server's /api-keys route, as the web client makes it: with the session token. */
+async function apiKeys(method: 'POST' | 'DELETE', path: string, body?: unknown): Promise<unknown> {
+  const response = await fetch(`${SERVER_URL}/api-keys${path}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'X-ACTUAL-TOKEN': env.ACTUAL_SESSION_TOKEN ?? '',
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const json = (await response.json()) as { status?: string; reason?: string; data?: unknown };
+  assert.equal(json.status, 'ok', `${method} /api-keys${path}: ${response.status} ${json.reason}`);
+  return json.data;
+}
+
+/** A new API key for the budgets with these cloud file ids. */
+async function createApiKey(fileIds: string[]): Promise<{ id: string; key: string }> {
+  const data = (await apiKeys('POST', '', { name: 'e2e', fileIds })) as { id: string; key: string };
+  assert.match(data.key, /^actual_[A-Za-z0-9_-]{43}$/);
+  return { id: data.id, key: data.key };
+}
+
+/**
+ * The cloud file ids of the e2e budget and of a second budget, `Other`,
+ * created here. An API key names budgets by their cloud file id, not the sync id.
+ */
+async function cloudFileIds(): Promise<{ budget: string; other: string }> {
+  await fullApi.init({
+    serverURL: SERVER_URL,
+    dataDir: freshDir(),
+    password: PASSWORD,
+    verbose: false,
+  });
+  try {
+    await fullApi.runImport('Other', async () => {
+      await fullApi.createAccount({ name: 'Other', offbudget: true }, 0);
+    });
+    const budgets = await fullApi.getBudgets();
+    const budget = budgets.find((b) => b.groupId === env.ACTUAL_BUDGET_SYNC_ID)?.cloudFileId;
+    const other = budgets.find((b) => b.name === 'Other' && b.state === 'remote')?.cloudFileId;
+    assert.ok(budget && other, JSON.stringify(budgets));
+    return { budget, other };
+  } finally {
+    await fullApi.shutdown();
   }
 }
 
@@ -434,7 +494,80 @@ describe('e2e', () => {
     assert.deepEqual(await budget().then((b) => b.get('TRON: TRX')), reconciled.get('TRON: TRX'));
   });
 
-  test.todo('an API key login syncs too (needs an Actual server with API keys; 26.11.0 has none)');
+  describe('API keys', () => {
+    let fileIds: { budget: string; other: string };
+    let apiKey: { id: string; key: string };
+
+    before(async () => {
+      fileIds = await cloudFileIds();
+      apiKey = await createApiKey([fileIds.budget]);
+    });
+
+    /** Asserts a failed run's error, that it wrote nothing, and that the key is nowhere. */
+    async function failsWith(key: string, message: string): Promise<void> {
+      const before = await budget();
+      const { code, entries, output, spans } = await sync({
+        now: DAY5,
+        editConfig: withApiKey,
+        extraEnv: { ACTUAL_API_KEY: key },
+      });
+      assert.equal(code, 1);
+      assert.ok(
+        entries.some((e) => e.level === 'error' && String(e.msg).includes(message)),
+        output,
+      );
+      assert.ok(!output.includes(key), 'the key is not in the log');
+      assert.notEqual(spans, '[]', 'the run recorded spans');
+      assert.ok(!spans.includes(key), 'the key is not in the spans');
+      assert.deepEqual(await budget(), before);
+    }
+
+    test('an API key login syncs and writes the transactions', async () => {
+      const { code, entries } = await sync({
+        now: DAY5,
+        editConfig: withApiKey,
+        extraEnv: { ACTUAL_API_KEY: apiKey.key },
+      });
+      assert.equal(code, 0);
+      assert.equal(messages(entries, 'created a transaction').length, ACCOUNTS.length);
+      const accounts = await budget();
+      for (const name of ACCOUNTS) {
+        const tx = accounts.get(name)?.find((t) => t.date === '2026-11-24');
+        assert.equal(tx?.imported_payee, IMPORTED_PAYEES[name], name);
+      }
+    });
+
+    test('an API key for another budget exits 1 and writes nothing', async () => {
+      const other = await createApiKey([fileIds.other]);
+      await failsWith(other.key, 'the API key was not created for it');
+    });
+
+    test('a revoked API key exits 1, writes nothing and never shows the key', async () => {
+      await apiKeys('DELETE', `/${apiKey.id}`);
+      await failsWith(apiKey.key, 'API key rejected');
+    });
+
+    test('the CLI with --debug never shows a rejected API key', async () => {
+      const dir = freshDir();
+      const config = join(dir, 'config.yml');
+      writeFileSync(config, withApiKey(readFileSync(CONFIG, 'utf8')));
+      const failed = await promisify(execFile)(
+        process.execPath,
+        ['src/main.ts', '--config', config, '--debug'],
+        {
+          cwd: ROOT,
+          env: { ...processEnv, ...env, ACTUAL_API_KEY: apiKey.key, ACTUAL_DATA_DIR: dir },
+        },
+      ).then(
+        () => assert.fail('the CLI exits 1'),
+        (error: { code: number; stdout: string; stderr: string }) => error,
+      );
+      assert.equal(failed.code, 1);
+      const printed = failed.stdout + failed.stderr;
+      assert.match(printed, /API key rejected/);
+      assert.ok(!printed.includes(apiKey.key));
+    });
+  });
 
   test('the CLI runs a dry run, logs text and exits 0', async () => {
     const { stdout } = await promisify(execFile)(
