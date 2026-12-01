@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.3](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.2...v1.2.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* name 26.12.0 in the API key errors ([d2e9dea](https://github.com/NicosKaralis/actual-crypto-sync/commit/d2e9deabc2c42facf24656bcf4415e09184ff4c3)), closes [#116](https://github.com/NicosKaralis/actual-crypto-sync/issues/116)
+* test and recommend Actual API keys ([b561466](https://github.com/NicosKaralis/actual-crypto-sync/commit/b561466dc3f6ec6c106c1d8f277e491f4e9b8375))
+
+
+### Documentation
+
+* recommend API keys on Actual server 26.12.0 or later ([260dbbd](https://github.com/NicosKaralis/actual-crypto-sync/commit/260dbbdba40efdfb21180171b6a85a2c54e8ef6c))
+* remove Actual API keys from the roadmap ([c3ed45e](https://github.com/NicosKaralis/actual-crypto-sync/commit/c3ed45e3e357af80d77f0fbd61f5af6b6c1818cc))
+
 ## [1.2.2](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.1...v1.2.2) (2026-12-01)
 
 This release moves the tool to Actual 26.12.0. Tested with Actual server 26.12.0.
