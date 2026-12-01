@@ -55,7 +55,7 @@ actual:
   server_url: http://actual:5006
   sync_id: ${ACTUAL_BUDGET_SYNC_ID}
   auth:
-    session: ${ACTUAL_SESSION_TOKEN}
+    api_key: ${ACTUAL_API_KEY}
   # encryption_password: ${ACTUAL_ENCRYPTION_PASSWORD}
 ```
 
@@ -68,11 +68,11 @@ actual:
 
 ### `auth`
 
-| Key        | Use it for                                                                           |
-| ---------- | ------------------------------------------------------------------------------------ |
-| `session`  | A session token from a normal login, with a password or OpenID. The recommended way. |
-| `password` | The server password, on a server with one user and no OpenID.                        |
-| `api_key`  | An Actual API key, on servers newer than 26.11.0.                                    |
+| Key        | Use it for                                                                         |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `api_key`  | An Actual API key, on Actual server 26.12.0 or later. The recommended way.         |
+| `session`  | A session token from a normal login, with a password or OpenID. For older servers. |
+| `password` | The server password, on a server with one user and no OpenID.                      |
 
 [docs/authentication.md](authentication.md) tells you which method to use, and how to get its secret.
 

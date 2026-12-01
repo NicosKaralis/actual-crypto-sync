@@ -81,20 +81,20 @@ The tool is a Docker image for amd64 and arm64. It is on GitHub Container Regist
 
 1. **Back up your budget.** In Actual, open **Settings**, then **Export data**.
 2. **Create the accounts.** In Actual, create one off-budget account for each token of each wallet. For example, a TRON wallet with TRX and USDT needs two accounts: `TRON: TRX` and `TRON: USDT`.
-3. **Choose a login method and get its secret.** For most servers, use a session token of a dedicated user. [docs/authentication.md](docs/authentication.md) tells you how.
+3. **Choose a login method and get its secret.** On Actual server 26.12.0 or later, use an API key. On an older server, use a session token of a dedicated user. [docs/authentication.md](docs/authentication.md) tells you how.
 
-   | Your server                            | Method                  |
-   | -------------------------------------- | ----------------------- |
-   | One user, password login               | `password` or `session` |
-   | OpenID, or more than one user          | `session`               |
-   | A server with API keys (after 26.11.0) | `api_key`               |
+   | Your server                                    | Method                  |
+   | ---------------------------------------------- | ----------------------- |
+   | Actual server 26.12.0 or later                 | `api_key` (recommended) |
+   | An older server, one user, password login      | `password` or `session` |
+   | An older server, OpenID, or more than one user | `session`               |
 
 4. **Write the config.** Copy [`config.example.yml`](config.example.yml) to `config.yml`. Change it for your server, accounts and wallets. [docs/configuration.md](docs/configuration.md) tells you about each setting.
 5. **Write the secrets in an env file**, for example `.env`:
 
    ```sh
    ACTUAL_BUDGET_SYNC_ID=...
-   ACTUAL_SESSION_TOKEN=...
+   ACTUAL_API_KEY=...
    TRON_WALLET_ADDRESS=TC9F6tRXT1gRv3hdFv35sGkFe5P2EdR2MJ
    BTC_ADDRESS=bc1q0qfzuge7vr5s2xkczrjkccmxemlyyn8mhx298v
    ETH_ADDRESS=0xF977814e90dA44bFA03b6295A0616a897441aceC
