@@ -60,6 +60,8 @@ jobs:
       # so each new Actual version becomes a patch release. The release can also have ci: commits,
       # which change only CI and the Renovate config, and Renovate's other dependency updates
       # (chore(deps):), which passed the same checks. Any other release waits for the maintainer.
+      # It also waits while the API package and the server image have different Actual versions:
+      # Renovate can merge one before the other.
       - name: Auto-merge an Actual-only release
         if: steps.pr.outputs.prs_created == 'true'
         env:
@@ -87,6 +89,24 @@ jobs:
             echo "The release has more than Actual updates, so the maintainer merges it:"
             echo "$others"
             # Auto-merge may be on from an earlier, Actual-only state of the release PR.
+            gh pr merge "$pr" --disable-auto 2>/dev/null || true
+            exit 0
+          fi
+          # The Actual versions on main: the API package, then the server image of each stack.
+          # This step runs again when the release PR is updated, so it turns auto-merge on
+          # once the second update is on main.
+          file() { gh api "repos/$GH_REPO/contents/$1?ref=$SHA" -H 'Accept: application/vnd.github.raw'; }
+          api=$(file package.json | jq -r '.dependencies["@actual-app/api"] // empty')
+          mismatch=""
+          for f in dev/compose.yml test/e2e/compose.yml; do
+            server=$(file "$f" | sed -n 's|.*actualbudget/actual-server:\([^@[:space:]]*\).*|\1|p')
+            if [ -z "$api" ] || [ "$server" != "$api" ]; then
+              mismatch+="$f has actual-server ${server:-none}, package.json has @actual-app/api ${api:-none}"$'\n'
+            fi
+          done
+          if [ -n "$mismatch" ]; then
+            echo "The Actual versions on main differ, so the release PR waits for the other update:"
+            printf '%s' "$mismatch"
             gh pr merge "$pr" --disable-auto 2>/dev/null || true
             exit 0
           fi
