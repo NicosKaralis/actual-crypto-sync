@@ -2,7 +2,7 @@
 
 # Node runs the .ts files directly (type stripping), so there is no build stage.
 # Keep the version in line with .nvmrc.
-FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS base
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS base
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 COPY . .
 RUN npm test && touch /tmp/tests-passed
 
-FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS runtime
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS runtime
 ENV NODE_ENV=production \
     ACTUAL_DATA_DIR=/cache \
     CONFIG_FILE=/config/config.yml
