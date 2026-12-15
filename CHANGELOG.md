@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.4](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.3...v1.2.4) (2026-12-15)
+
+This release updates the dependencies and the Node.js image. The weekly live checks pass again: CoinPaprika now lists USDD on Ethereum, and the checks now expect it. The price of USDD does not change. ([#134](https://github.com/NicosKaralis/actual-crypto-sync/issues/134)) Tested with Actual server 26.12.0.
+
+### Bug Fixes
+
+- **OpenTelemetry:** the tool now uses the OpenTelemetry SDK 3.1.2 and the OTLP exporters 0.302.0. It used 3.1.1 and 0.301.2. ([#121](https://github.com/NicosKaralis/actual-crypto-sync/pull/121), [eb65db3](https://github.com/NicosKaralis/actual-crypto-sync/commit/eb65db3adb9a698e23ad66ffb64e2d07f370fe84))
+- **@noble/hashes 2.5.0:** the tool uses this library for the checksum of Ethereum and BNB Smart Chain addresses. It used 2.4.0. ([#123](https://github.com/NicosKaralis/actual-crypto-sync/pull/123), [7692bc1](https://github.com/NicosKaralis/actual-crypto-sync/commit/7692bc1a454a140d9a150ce9ef342b439dac8835))
+
+### Image and releases
+
+- **Node.js 26.15.0:** the image now uses Node.js 26.15.0. It used 26.14.0. ([#127](https://github.com/NicosKaralis/actual-crypto-sync/pull/127), [#130](https://github.com/NicosKaralis/actual-crypto-sync/pull/130), [1e6d911](https://github.com/NicosKaralis/actual-crypto-sync/commit/1e6d91159d1734214fc033617288819d20d54db8), [27f6151](https://github.com/NicosKaralis/actual-crypto-sync/commit/27f615110c4a4d6fa98faab59a786ae151395a31))
+
+See the [README](https://github.com/NicosKaralis/actual-crypto-sync#readme) to get started, and the [docs](https://github.com/NicosKaralis/actual-crypto-sync/tree/main/docs) for each setting.
+
 ## [1.2.3](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.2...v1.2.3) (2026-12-01)
 
 This release recommends Actual API keys for the login. New end-to-end tests run the tool with real API keys against Actual server 26.12.0, the first version with API keys. Tested with Actual server 26.12.0.
