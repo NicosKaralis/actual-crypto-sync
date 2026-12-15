@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.4](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.3...v1.2.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @noble/hashes to v2.5.0 ([7692bc1](https://github.com/NicosKaralis/actual-crypto-sync/commit/7692bc1a454a140d9a150ce9ef342b439dac8835))
+* **deps:** update dependency @noble/hashes to v2.5.0 (develop) ([6c7f79b](https://github.com/NicosKaralis/actual-crypto-sync/commit/6c7f79bb712d396b6d5e40ca8a22651c72f9ceec))
+* **deps:** update opentelemetry ([eb65db3](https://github.com/NicosKaralis/actual-crypto-sync/commit/eb65db3adb9a698e23ad66ffb64e2d07f370fe84))
+* **deps:** update opentelemetry (develop) ([e4dba33](https://github.com/NicosKaralis/actual-crypto-sync/commit/e4dba3377b0b0173ef10cb168188987e7daa9b2b))
+
 ## [1.2.3](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.2...v1.2.3) (2026-12-01)
 
 This release recommends Actual API keys for the login. New end-to-end tests run the tool with real API keys against Actual server 26.12.0, the first version with API keys. Tested with Actual server 26.12.0.
