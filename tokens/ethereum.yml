@@ -35,7 +35,6 @@
   price_ids:
     coingecko: usdd
     coinmarketcap: usdd
-    # CoinPaprika has no Ethereum contract for USDD: the same USDD as on TRON.
     coinpaprika: usdd-usdd
 - symbol: TUSD
   contract: "0x0000000000085d4780B73119b644AE5ecd22b376"
