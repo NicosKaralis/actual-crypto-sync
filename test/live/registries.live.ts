@@ -103,7 +103,7 @@ const COINMARKETCAP_PLATFORMS: Record<ChainId, string> = {
  * CoinPaprika has no entry for this contract (the token files say so too).
  * The check expects them missing, so it fails once CoinPaprika adds them.
  */
-const COINPAPRIKA_WITHOUT_CONTRACT = new Set(['tron:WETH', 'ethereum:USDD', 'bsc:TRX', 'bsc:WBTC']);
+const COINPAPRIKA_WITHOUT_CONTRACT = new Set(['tron:WETH', 'bsc:TRX', 'bsc:WBTC']);
 /** The same for CoinMarketCap: its slug of that coin lists no contract on this chain. */
 const COINMARKETCAP_WITHOUT_CONTRACT = new Set(['tron:WETH', 'bsc:WBTC']);
 
