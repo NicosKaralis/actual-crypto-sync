@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.3.0](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.4...v1.3.0) (2026-12-23)
+
+
+### Features
+
+* add Verus (VRSC) on public addresses ([14d3adf](https://github.com/NicosKaralis/actual-crypto-sync/commit/14d3adfb4d12830e237dabc2f959be73736127f3))
+* add Verus (VRSC) on public addresses ([7454e69](https://github.com/NicosKaralis/actual-crypto-sync/commit/7454e697875da244ed2f61ee315504cd1fd8a6bd)), refs [#131](https://github.com/NicosKaralis/actual-crypto-sync/issues/131)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @noble/hashes to v2.5.1 ([bc49f73](https://github.com/NicosKaralis/actual-crypto-sync/commit/bc49f7388137583b7df200c8f9e987e791b7ab6b))
+* **deps:** update dependency @noble/hashes to v2.5.1 (develop) ([d8d49b0](https://github.com/NicosKaralis/actual-crypto-sync/commit/d8d49b0f843878f25a0fe63bbfac64b88a7cd1d1))
+* **deps:** update opentelemetry ([d1b8ba2](https://github.com/NicosKaralis/actual-crypto-sync/commit/d1b8ba2df06a2f764d15d3516f120beb56a3863c))
+* **deps:** update opentelemetry (develop) ([ea12d73](https://github.com/NicosKaralis/actual-crypto-sync/commit/ea12d734a5d2722680aedbe071961d5c73c1759b))
+* require an API key for Blockscout on Ethereum ([628db3e](https://github.com/NicosKaralis/actual-crypto-sync/commit/628db3e22df9776eaff460f53f3e2d08bdad548d))
+* require an API key for Blockscout on Ethereum ([efa6335](https://github.com/NicosKaralis/actual-crypto-sync/commit/efa6335d84b38644ff3dfa080059417abced0b53)), refs [#146](https://github.com/NicosKaralis/actual-crypto-sync/issues/146)
+
+
+### Documentation
+
+* document the Verus chain ([f4075e9](https://github.com/NicosKaralis/actual-crypto-sync/commit/f4075e9b2c26b99e53924ace9f905dc07c9a9df6))
+* remove Bitcoin xpub and zpub from the roadmap ([b8b2b87](https://github.com/NicosKaralis/actual-crypto-sync/commit/b8b2b874cd46438f8fab2a028235e2718fb79f65))
+* remove Bitcoin xpub and zpub from the roadmap ([1489ae0](https://github.com/NicosKaralis/actual-crypto-sync/commit/1489ae083df24149a614ceff9a74230328f143cd))
+* say that Blockscout needs an API key ([cb0f713](https://github.com/NicosKaralis/actual-crypto-sync/commit/cb0f713fd89bd10c39cf96d272555f05febaecd5))
+
 ## [1.2.4](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.3...v1.2.4) (2026-12-15)
 
 This release updates the dependencies and the Node.js image. The weekly live checks pass again: CoinPaprika now lists USDD on Ethereum, and the checks now expect it. The price of USDD does not change. ([#134](https://github.com/NicosKaralis/actual-crypto-sync/issues/134)) Tested with Actual server 26.12.0.
