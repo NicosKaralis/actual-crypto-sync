@@ -3,7 +3,7 @@
 
 import type { Sleep } from './http.ts';
 
-export type ChainId = string; // 'tron', 'bitcoin', 'ethereum', 'bsc'
+export type ChainId = string; // 'tron', 'bitcoin', 'ethereum', 'bsc', 'verus'
 
 /** Lowercase ISO 4217 code, normalized by the config loader: 'eur', 'usd'. */
 export type Currency = string;

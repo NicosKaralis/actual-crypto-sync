@@ -21,7 +21,6 @@ When a version is released, its milestone closes automatically. Its closed issue
 
 ## Later
 
-- **Bitcoin xpub and zpub.** The tool finds all the addresses of an HD wallet and adds their balances.
 - **More EVM chains.** Base, Arbitrum and Polygon. Their native coin and ERC20 tokens.
 - **Solana.** SOL and SPL tokens.
 - **More explorers.** For example blockchain.com for Bitcoin and Tronscan for TRON.

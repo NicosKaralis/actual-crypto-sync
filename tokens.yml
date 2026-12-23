@@ -27,3 +27,11 @@ bitcoin:
       coingecko: bitcoin
       coinmarketcap: bitcoin
       coinpaprika: btc-bitcoin
+
+verus:
+  - symbol: VRSC
+    decimals: 8
+    price_ids:
+      coingecko: verus-coin
+      coinmarketcap: veruscoin
+      coinpaprika: vrsc-verus-coin

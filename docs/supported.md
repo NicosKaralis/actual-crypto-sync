@@ -15,20 +15,23 @@ To add one yourself, see [docs/development.md](development.md).
 
 ## Chains and block explorers
 
-| Chain           | Id         | Coin | Has tokens | Block explorers                                                                                                                                                                                             |
-| --------------- | ---------- | ---- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TRON            | `tron`     | TRX  | Yes, TRC20 | [TronGrid](https://www.trongrid.io) (`trongrid`)                                                                                                                                                            |
-| Bitcoin         | `bitcoin`  | BTC  | No         | [mempool.space](https://mempool.space) (`mempool-space`), and any mempool or Esplora instance                                                                                                               |
-| Ethereum        | `ethereum` | ETH  | Yes, ERC20 | JSON-RPC (`json-rpc`): [PublicNode](https://ethereum-rpc.publicnode.com) or any node; [Blockscout](https://eth.blockscout.com) (`blockscout`); [Etherscan](https://etherscan.io) (`etherscan`, needs a key) |
-| BNB Smart Chain | `bsc`      | BNB  | Yes, BEP20 | JSON-RPC (`json-rpc`): [PublicNode](https://bsc-rpc.publicnode.com) or any node; [Etherscan](https://bscscan.com) (`etherscan`, needs a key of a paid plan)                                                 |
+| Chain           | Id         | Coin | Has tokens | Block explorers                                                                                                                                                                                                          |
+| --------------- | ---------- | ---- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TRON            | `tron`     | TRX  | Yes, TRC20 | [TronGrid](https://www.trongrid.io) (`trongrid`)                                                                                                                                                                         |
+| Bitcoin         | `bitcoin`  | BTC  | No         | [mempool.space](https://mempool.space) (`mempool-space`), and any mempool or Esplora instance                                                                                                                            |
+| Ethereum        | `ethereum` | ETH  | Yes, ERC20 | JSON-RPC (`json-rpc`): [PublicNode](https://ethereum-rpc.publicnode.com) or any node; [Blockscout](https://eth.blockscout.com) (`blockscout`, needs a key); [Etherscan](https://etherscan.io) (`etherscan`, needs a key) |
+| BNB Smart Chain | `bsc`      | BNB  | Yes, BEP20 | JSON-RPC (`json-rpc`): [PublicNode](https://bsc-rpc.publicnode.com) or any node; [Etherscan](https://bscscan.com) (`etherscan`, needs a key of a paid plan)                                                              |
+| Verus           | `verus`    | VRSC | No         | Verus RPC (`verus-rpc`): [api.verus.services](https://api.verus.services) or your own node; [Insight](https://explorer.verus.io) (`insight`), or any Insight instance                                                    |
 
 An account uses a chain's coin by its symbol, for example `token: TRX`.
 
 To use your own mempool or Esplora instance, set `api_url` on the `mempool-space` explorer. See [Settings of each entry](configuration.md#settings-of-each-entry).
 
-On Ethereum, the tool uses `json-rpc` and then `blockscout` when the config lists no explorers. Neither needs a key. To use your own node, or a provider such as Infura or Alchemy, set `api_url` on `json-rpc` to its URL, with the key in it. The tool never shows that URL's path in logs or spans. `blockscout` takes an optional free API key for higher limits. `etherscan` needs a free API key, so the tool uses it only when you list it. See [Ethereum explorers](configuration.md#ethereum-explorers).
+On Ethereum, the tool uses `json-rpc` when the config lists no explorers. It needs no key. To use your own node, or a provider such as Infura or Alchemy, set `api_url` on `json-rpc` to its URL, with the key in it. The tool never shows that URL's path in logs or spans. `blockscout` needs a free API key, or the `api_url` of your own Blockscout instance. `etherscan` needs a free API key. The tool uses these two only when you list them. See [Ethereum explorers](configuration.md#ethereum-explorers).
 
 On BNB Smart Chain, the tool uses `json-rpc` when the config lists no explorers. It needs no key. For a backup, add a second `json-rpc` entry with BNB Chain's public node, `https://bsc-dataseed.bnbchain.org`. There is no public Blockscout for this chain. `etherscan` works here only with a key of a paid Etherscan plan. See [BNB Smart Chain explorers](configuration.md#bnb-smart-chain-explorers).
+
+On Verus, the tool uses `verus-rpc` and then `insight` when the config lists no explorers. Neither needs a key. The tool reads VRSC on `R` addresses and on the `i` addresses of VerusIDs. It does not read shielded `zs` addresses, because their balances are encrypted. It does not take VerusID names, such as `name@`: use the `i` address of the identity. Other currencies on a Verus address are not read. See [Verus explorers](configuration.md#verus-explorers).
 
 ## Price providers
 
@@ -184,6 +187,10 @@ The price providers know each coin and token by an id of their own. The same tok
   - CoinGecko id: `tether`; on BNB Smart Chain: `binance-bridged-usdt-bnb-smart-chain`
   - CoinMarketCap slug: `tether`
   - CoinPaprika id: `usdt-tether`
+- **VRSC**
+  - CoinGecko id: `verus-coin`
+  - CoinMarketCap slug: `veruscoin`
+  - CoinPaprika id: `vrsc-verus-coin`
 - **WBNB**
   - CoinGecko id: `wbnb`
   - CoinMarketCap slug: `wbnb`

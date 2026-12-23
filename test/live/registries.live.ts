@@ -35,6 +35,8 @@ import {
   ETH_WALLET_3,
   TRON_WALLET,
   TRON_WALLET_2,
+  VRSC_I_WALLET,
+  VRSC_R_WALLET,
 } from '../fakes.ts';
 
 /** The wallets each chain's explorers read: the public exchange wallets of the tests. */
@@ -44,6 +46,8 @@ const WALLETS: Record<ChainId, string[]> = {
   ethereum: [ETH_WALLET, ETH_WALLET_2, ETH_WALLET_3],
   // Binance 8 and Bitfinex 2 hold BNB and tokens on BNB Smart Chain too.
   bsc: [ETH_WALLET, ETH_WALLET_2],
+  // The chain's root identity Verus@, and its primary R address.
+  verus: [VRSC_R_WALLET, VRSC_I_WALLET],
 };
 
 /**
