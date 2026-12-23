@@ -86,6 +86,14 @@ chains:                                        # optional, settings per chain
       #     label: bnb-dataseed                # tells the two json-rpc entries apart in logs and metrics
       # - etherscan:
       #     api_key: ${ETHERSCAN_API_KEY}      # required: a key on a paid plan (the free one doesn't cover BNB Smart Chain)
+  verus:
+    explorers:                                 # the default: verus-rpc, then insight; neither needs a key
+      - verus-rpc                              # a public node (https://api.verus.services)
+      # - verus-rpc:
+      #     api_url: http://verusd.lan:27486   # your own node, with addressindex=1
+      #     rpc_user: ${VERUS_RPC_USER}        # its RPC login, sent in a header
+      #     rpc_password: ${VERUS_RPC_PASSWORD}
+      - insight                                # the Verus explorer (https://explorer.verus.io/api)
 
 tokens:                                        # optional, tokens that aren't built in (docs/supported.md lists those)
   - chain: tron                                # a chain with tokens (not bitcoin)
@@ -98,7 +106,7 @@ tokens:                                        # optional, tokens that aren't bu
 
 accounts:                                      # the off-budget Actual accounts to keep in line
   - name: "TC9F...R2MJ: TRX"                   # the Actual account, by name or id; each appears once
-    chain: tron                                # tron, bitcoin, ethereum or bsc
+    chain: tron                                # tron, bitcoin, ethereum, bsc or verus
     token: TRX                                 # a built-in token or one from tokens:
     wallets:                                   # a list; the account shows the total of its wallets
       - ${TRON_WALLET_ADDRESS}                 # an inline list and a single address also work (below)

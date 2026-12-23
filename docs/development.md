@@ -137,6 +137,7 @@ The file ends in `.live.ts`, so `npm test` and the image build do not run it.
    - Bitcoin: `1KfRJ2RpTKu25riKP7SeY2vDCQE5xutArP`, `3AqC1QhDAi5QU7QvTGEzpoxJ22uThQp1Ba`, `bc1q0qfzuge7vr5s2xkczrjkccmxemlyyn8mhx298v`
    - Ethereum: `0xF977814e90dA44bFA03b6295A0616a897441aceC`, `0x742d35Cc6634C0532925a3b844Bc454e4438f44e`, `0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43`
    - BNB Smart Chain: `0xF977814e90dA44bFA03b6295A0616a897441aceC`, `0x742d35Cc6634C0532925a3b844Bc454e4438f44e`
+   - Verus: `REpxm9bCLMiHRNVPA9unPBWixie7uHFA5C`, `iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q`
 2. Do not send an API key, or remove it from all that you save.
 3. Save the response as JSON in `test/fixtures/<explorer or provider>/`. Format it, so that a review can read it.
 4. Read it in a test with `fixture('<explorer or provider>/<file>.json')` from `test/fakes.ts`.

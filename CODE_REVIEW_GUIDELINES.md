@@ -24,6 +24,10 @@ Tests, fixtures, examples and docs use only these public exchange wallets:
 | Ethereum        | `0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43` |
 | BNB Smart Chain | `0xF977814e90dA44bFA03b6295A0616a897441aceC` |
 | BNB Smart Chain | `0x742d35Cc6634C0532925a3b844Bc454e4438f44e` |
+| Verus           | `REpxm9bCLMiHRNVPA9unPBWixie7uHFA5C`         |
+| Verus           | `iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q`         |
+
+For Verus, the list has the chain's root identity `Verus@` (the `i` address) and its primary `R` address. Both are public on the chain. They are not exchange wallets.
 
 Bitcoin address tests can also use the test vectors of BIP-173 and BIP-350. EVM address tests can also use the test vectors of EIP-55.
 
