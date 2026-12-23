@@ -12,7 +12,7 @@ Each run does these steps:
 2. It reads the current price of each token.
 3. It writes one adjustment transaction per account per day.
 
-It supports TRON, Bitcoin, Ethereum and BNB Smart Chain. Contributors can add more chains, block explorers and price providers.
+It supports TRON, Bitcoin, Ethereum, BNB Smart Chain and Verus. Contributors can add more chains, block explorers and price providers.
 
 The project uses TypeScript and runs on Node.js. The project is not affiliated with Actual Budget.
 

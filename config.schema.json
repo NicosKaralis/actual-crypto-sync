@@ -446,6 +446,85 @@
               ]
             }
           }
+        },
+        "verus": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "explorers": {
+              "description": "The block explorers, in the order the tool tries them: a name, a list of names, or names with their settings.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": ["verus-rpc", "insight"]
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "enum": ["verus-rpc", "insight"]
+                      },
+                      {
+                        "type": "object",
+                        "minProperties": 1,
+                        "maxProperties": 1,
+                        "additionalProperties": false,
+                        "properties": {
+                          "verus-rpc": {
+                            "type": ["object", "null"],
+                            "additionalProperties": false,
+                            "properties": {
+                              "api_url": {
+                                "$ref": "#/definitions/setting",
+                                "description": "A verusd JSON-RPC endpoint: the public node, or your own node with addressindex=1."
+                              },
+                              "rpc_user": {
+                                "$ref": "#/definitions/setting",
+                                "description": "The RPC user of your own node. Use ${VAR}."
+                              },
+                              "rpc_password": {
+                                "$ref": "#/definitions/setting",
+                                "description": "The RPC password of your own node. Use ${VAR}."
+                              },
+                              "label": {
+                                "$ref": "#/definitions/label"
+                              },
+                              "serial": {
+                                "$ref": "#/definitions/serial"
+                              }
+                            },
+                            "dependencies": {
+                              "rpc_user": ["rpc_password"],
+                              "rpc_password": ["rpc_user"]
+                            }
+                          },
+                          "insight": {
+                            "type": ["object", "null"],
+                            "additionalProperties": false,
+                            "properties": {
+                              "api_url": {
+                                "$ref": "#/definitions/setting",
+                                "description": "Any Insight API, up to and including /api."
+                              },
+                              "label": {
+                                "$ref": "#/definitions/label"
+                              },
+                              "serial": {
+                                "$ref": "#/definitions/serial"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
         }
       }
     },
@@ -514,7 +593,7 @@
             "description": "The Actual account, by its name or its id."
           },
           "chain": {
-            "enum": ["bitcoin", "bsc", "ethereum", "tron"],
+            "enum": ["bitcoin", "bsc", "ethereum", "tron", "verus"],
             "description": "The chain of the wallet."
           },
           "token": {

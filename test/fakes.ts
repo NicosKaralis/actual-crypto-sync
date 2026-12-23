@@ -89,6 +89,9 @@ export const BTC_BECH32M_VECTOR = 'bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e7
 export const ETH_WALLET = '0xF977814e90dA44bFA03b6295A0616a897441aceC';
 export const ETH_WALLET_2 = '0x742d35Cc6634C0532925a3b844Bc454e4438f44e';
 export const ETH_WALLET_3 = '0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43';
+// Verus: the chain's root identity Verus@ (an i address) and its primary R address.
+export const VRSC_I_WALLET = 'iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q';
+export const VRSC_R_WALLET = 'REpxm9bCLMiHRNVPA9unPBWixie7uHFA5C';
 
 /** A recorded API response from test/fixtures/, e.g. `fixture('trongrid/account.json')`. */
 export function fixture(path: string): unknown {

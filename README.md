@@ -42,7 +42,7 @@ The tool runs once and exits. Run it on a schedule, for example with cron or a K
 
 Popular tokens are built in. For a built-in token, the config needs only its symbol. Other tokens work too: you [define them in the config](docs/configuration.md#tokens).
 
-- **Chains:** TRON (TRX), Bitcoin (BTC), Ethereum (ETH), BNB Smart Chain (BNB)
+- **Chains:** TRON (TRX), Bitcoin (BTC), Ethereum (ETH), BNB Smart Chain (BNB), Verus (VRSC)
 - **Built-in tokens:** USDT, USDC, WBTC, WETH, DAI [and more](docs/supported.md#built-in-tokens)
 - **Block explorers:** TronGrid, mempool.space (or any mempool or Esplora instance), any Ethereum or BNB Smart Chain JSON-RPC node, Blockscout, Etherscan
 - **Price providers:** CoinGecko, CoinMarketCap, CoinPaprika

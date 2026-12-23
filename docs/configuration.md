@@ -120,12 +120,13 @@ chains:
 
 `chains` is optional. Each key is a chain id, and its only key is `explorers`. If you do not list a chain, or do not set its `explorers`, the tool uses the default explorers of that chain.
 
-| Chain      | Default explorers |
-| ---------- | ----------------- |
-| `tron`     | `trongrid`        |
-| `bitcoin`  | `mempool-space`   |
-| `ethereum` | `json-rpc`        |
-| `bsc`      | `json-rpc`        |
+| Chain      | Default explorers      |
+| ---------- | ---------------------- |
+| `tron`     | `trongrid`             |
+| `bitcoin`  | `mempool-space`        |
+| `ethereum` | `json-rpc`             |
+| `bsc`      | `json-rpc`             |
+| `verus`    | `verus-rpc`, `insight` |
 
 ### How the tool uses the explorers
 
@@ -191,6 +192,10 @@ Each explorer and provider also has its own settings:
 | `etherscan`     | Ethereum explorer | `api_key`      |                                                   | Required. A free Etherscan API key. Use `${VAR}`.                                                                                                                                      |
 | `etherscan`     | BSC explorer      | `api_url`      | `https://api.etherscan.io/v2/api`                 | The Etherscan API V2.                                                                                                                                                                  |
 | `etherscan`     | BSC explorer      | `api_key`      |                                                   | Required. An Etherscan API key of a paid plan: the free plan does not cover BNB Smart Chain. Use `${VAR}`.                                                                             |
+| `verus-rpc`     | Verus explorer    | `api_url`      | `https://api.verus.services`                      | A verusd JSON-RPC endpoint: the public node, or your own node. Your own node needs `addressindex=1`.                                                                                   |
+| `verus-rpc`     | Verus explorer    | `rpc_user`     |                                                   | The RPC user of your own node. Set it with `rpc_password`. Use `${VAR}`.                                                                                                               |
+| `verus-rpc`     | Verus explorer    | `rpc_password` |                                                   | The RPC password of your own node. Set it with `rpc_user`. Use `${VAR}`.                                                                                                               |
+| `insight`       | Verus explorer    | `api_url`      | `https://explorer.verus.io/api`                   | Any Insight API, up to and including `/api`.                                                                                                                                           |
 | `coingecko`     | Price provider    | `api_url`      | `https://api.coingecko.com/api/v3`                | The CoinGecko API.                                                                                                                                                                     |
 | `coingecko`     | Price provider    | `demo_api_key` |                                                   | A free CoinGecko Demo key. It gives a higher rate limit. Use `${VAR}`.                                                                                                                 |
 | `coingecko`     | Price provider    | `pro_api_key`  |                                                   | A paid CoinGecko Pro key. The default `api_url` is then `https://pro-api.coingecko.com/api/v3`. Use `${VAR}`.                                                                          |
@@ -214,6 +219,8 @@ In serial mode, the wait after each request is:
 | `json-rpc`      | 1 s    |
 | `blockscout`    | 1 s    |
 | `etherscan`     | 0.35 s |
+| `verus-rpc`     | 1 s    |
+| `insight`       | 1 s    |
 | `coingecko`     | 6 s    |
 | `coinpaprika`   | 0.1 s  |
 | `coinmarketcap` | 2 s    |
@@ -227,6 +234,8 @@ When an API limits your requests, the tool logs a warning one time for each entr
 - JSON-RPC: set `serial: true` and a `batch_size`, or set `api_url` to your own node or a provider with an API key.
 - Blockscout: set `serial: true`. If serial mode is already on, run less often.
 - Etherscan: set `serial: true`. If serial mode is already on, run less often, or use a paid Etherscan plan.
+- Verus RPC: set `serial: true`, or set `api_url` to your own verusd node.
+- Insight: set `serial: true`, or set `api_url` to your own Insight instance.
 - CoinGecko: add a free Demo key with `demo_api_key`, run less often, or add another provider after it.
 - CoinPaprika: run less often, add an `api_key`, or add another provider after it.
 - CoinMarketCap: add an `api_key`, run less often, or add another provider after it.
@@ -239,6 +248,7 @@ The run then continues with the next explorer or provider.
 - **`mempool-space`** reads BTC. It counts only confirmed transactions, because transactions in the mempool can still change.
 - **`json-rpc`** reads the coin (ETH or BNB) and each token of the wallet in one batch request, or in batches of `batch_size` calls.
 - **`blockscout`** and **`etherscan`** read the coin and each token with one request each.
+- **`verus-rpc`** and **`insight`** read VRSC with one request. They count only confirmed transactions.
 
 ### Ethereum explorers
 
@@ -309,6 +319,25 @@ chains:
           api_key: ${ETHERSCAN_API_KEY}
 ```
 
+### Verus explorers
+
+With no `explorers` for `verus`, the tool asks `verus-rpc` (the public node `https://api.verus.services`) first, and `insight` (the Verus explorer) if it fails. Neither needs a key.
+
+A wallet is an `R` address, or the `i` address of a VerusID. The tool does not take a VerusID name, such as `name@`. To find the `i` address of a name, look up the name on the [Verus explorer](https://explorer.verus.io). The tool does not read shielded `zs` addresses, because their balances are encrypted on the chain.
+
+To use your own node, set `api_url` on `verus-rpc`. The node must run with `addressindex=1`. Put its RPC user and password in `rpc_user` and `rpc_password`. The tool sends them in a header, never in the URL:
+
+```yaml
+chains:
+  verus:
+    explorers:
+      - verus-rpc:
+          api_url: http://verusd.lan:27486
+          rpc_user: ${VERUS_RPC_USER}
+          rpc_password: ${VERUS_RPC_PASSWORD}
+      - insight
+```
+
 ## `tokens`
 
 The tool has built-in tokens, for example USDT on TRON. An account uses them by their symbol only. [docs/supported.md](supported.md#built-in-tokens) lists them all, with their contracts and price ids.
@@ -360,7 +389,7 @@ accounts:
 | Key       | Required | What it is                                                                                |
 | --------- | -------- | ----------------------------------------------------------------------------------------- |
 | `name`    | Yes      | The Actual account, by its name or its id. Each account can be in the list one time only. |
-| `chain`   | Yes      | `tron`, `bitcoin`, `ethereum` or `bsc`.                                                   |
+| `chain`   | Yes      | `tron`, `bitcoin`, `ethereum`, `bsc` or `verus`.                                          |
 | `token`   | Yes      | The chain's coin (TRX, BTC, ETH or BNB), a built-in token, or a token from `tokens`.      |
 | `wallets` | Yes      | The wallet addresses. The account shows the total of all its wallets.                     |
 
