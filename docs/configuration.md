@@ -120,12 +120,12 @@ chains:
 
 `chains` is optional. Each key is a chain id, and its only key is `explorers`. If you do not list a chain, or do not set its `explorers`, the tool uses the default explorers of that chain.
 
-| Chain      | Default explorers        |
-| ---------- | ------------------------ |
-| `tron`     | `trongrid`               |
-| `bitcoin`  | `mempool-space`          |
-| `ethereum` | `json-rpc`, `blockscout` |
-| `bsc`      | `json-rpc`               |
+| Chain      | Default explorers |
+| ---------- | ----------------- |
+| `tron`     | `trongrid`        |
+| `bitcoin`  | `mempool-space`   |
+| `ethereum` | `json-rpc`        |
+| `bsc`      | `json-rpc`        |
 
 ### How the tool uses the explorers
 
@@ -176,28 +176,28 @@ These settings work on all entries:
 
 Each explorer and provider also has its own settings:
 
-| Id              | Kind              | Setting        | Default                                           | What it is                                                                                                                                                                                 |
-| --------------- | ----------------- | -------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `trongrid`      | TRON explorer     | `api_url`      | `https://api.trongrid.io`                         | The TronGrid API.                                                                                                                                                                          |
-| `trongrid`      | TRON explorer     | `api_key`      |                                                   | A TronGrid API key. It gives a higher rate limit. Use `${VAR}`.                                                                                                                            |
-| `mempool-space` | Bitcoin explorer  | `api_url`      | `https://mempool.space/api`                       | Any mempool or Esplora API, for example your own instance.                                                                                                                                 |
-| `json-rpc`      | Ethereum explorer | `api_url`      | `https://ethereum-rpc.publicnode.com`             | Any Ethereum JSON-RPC endpoint: your own node, or a provider's URL with its key in it. Use `${VAR}` for the key.                                                                           |
-| `json-rpc`      | Ethereum explorer | `batch_size`   |                                                   | The most calls in one request. Without it, all the calls for a wallet go in one request. See [Ethereum explorers](#ethereum-explorers).                                                    |
-| `json-rpc`      | BSC explorer      | `api_url`      | `https://bsc-rpc.publicnode.com`                  | Any BNB Smart Chain JSON-RPC endpoint: your own node, or a provider's URL with its key in it. Use `${VAR}` for the key.                                                                    |
-| `json-rpc`      | BSC explorer      | `batch_size`   |                                                   | The most calls in one request. Without it, all the calls for a wallet go in one request. See [Ethereum explorers](#ethereum-explorers).                                                    |
-| `blockscout`    | Ethereum explorer | `api_url`      | `https://eth.blockscout.com/api`                  | Any Blockscout API, up to and including `/api`.                                                                                                                                            |
-| `blockscout`    | Ethereum explorer | `api_key`      |                                                   | A free Blockscout API key, from [dev.blockscout.com](https://dev.blockscout.com). It gives higher limits. The default `api_url` is then `https://api.blockscout.com/v2/api`. Use `${VAR}`. |
-| `etherscan`     | Ethereum explorer | `api_url`      | `https://api.etherscan.io/v2/api`                 | The Etherscan API V2.                                                                                                                                                                      |
-| `etherscan`     | Ethereum explorer | `api_key`      |                                                   | Required. A free Etherscan API key. Use `${VAR}`.                                                                                                                                          |
-| `etherscan`     | BSC explorer      | `api_url`      | `https://api.etherscan.io/v2/api`                 | The Etherscan API V2.                                                                                                                                                                      |
-| `etherscan`     | BSC explorer      | `api_key`      |                                                   | Required. An Etherscan API key of a paid plan: the free plan does not cover BNB Smart Chain. Use `${VAR}`.                                                                                 |
-| `coingecko`     | Price provider    | `api_url`      | `https://api.coingecko.com/api/v3`                | The CoinGecko API.                                                                                                                                                                         |
-| `coingecko`     | Price provider    | `demo_api_key` |                                                   | A free CoinGecko Demo key. It gives a higher rate limit. Use `${VAR}`.                                                                                                                     |
-| `coingecko`     | Price provider    | `pro_api_key`  |                                                   | A paid CoinGecko Pro key. The default `api_url` is then `https://pro-api.coingecko.com/api/v3`. Use `${VAR}`.                                                                              |
-| `coinpaprika`   | Price provider    | `api_url`      | `https://api.coinpaprika.com/v1`                  | The CoinPaprika API.                                                                                                                                                                       |
-| `coinpaprika`   | Price provider    | `api_key`      |                                                   | A CoinPaprika API key of a paid plan (pro, business or enterprise). A free plan's key does not work. The default `api_url` is then `https://api-pro.coinpaprika.com/v1`. Use `${VAR}`.     |
-| `coinmarketcap` | Price provider    | `api_url`      | `https://pro-api.coinmarketcap.com/public-api/v2` | The CoinMarketCap API without a key.                                                                                                                                                       |
-| `coinmarketcap` | Price provider    | `api_key`      |                                                   | A CoinMarketCap API key. The free Basic plan works. The default `api_url` is then `https://pro-api.coinmarketcap.com/v2`. Use `${VAR}`.                                                    |
+| Id              | Kind              | Setting        | Default                                           | What it is                                                                                                                                                                             |
+| --------------- | ----------------- | -------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `trongrid`      | TRON explorer     | `api_url`      | `https://api.trongrid.io`                         | The TronGrid API.                                                                                                                                                                      |
+| `trongrid`      | TRON explorer     | `api_key`      |                                                   | A TronGrid API key. It gives a higher rate limit. Use `${VAR}`.                                                                                                                        |
+| `mempool-space` | Bitcoin explorer  | `api_url`      | `https://mempool.space/api`                       | Any mempool or Esplora API, for example your own instance.                                                                                                                             |
+| `json-rpc`      | Ethereum explorer | `api_url`      | `https://ethereum-rpc.publicnode.com`             | Any Ethereum JSON-RPC endpoint: your own node, or a provider's URL with its key in it. Use `${VAR}` for the key.                                                                       |
+| `json-rpc`      | Ethereum explorer | `batch_size`   |                                                   | The most calls in one request. Without it, all the calls for a wallet go in one request. See [Ethereum explorers](#ethereum-explorers).                                                |
+| `json-rpc`      | BSC explorer      | `api_url`      | `https://bsc-rpc.publicnode.com`                  | Any BNB Smart Chain JSON-RPC endpoint: your own node, or a provider's URL with its key in it. Use `${VAR}` for the key.                                                                |
+| `json-rpc`      | BSC explorer      | `batch_size`   |                                                   | The most calls in one request. Without it, all the calls for a wallet go in one request. See [Ethereum explorers](#ethereum-explorers).                                                |
+| `blockscout`    | Ethereum explorer | `api_url`      | `https://api.blockscout.com/v2/api`               | Blockscout's hosted API, or your own Blockscout API, up to and including `/api`. With your own API, `api_key` is optional.                                                             |
+| `blockscout`    | Ethereum explorer | `api_key`      |                                                   | Required, unless you set `api_url`. A free Blockscout API key, from [dev.blockscout.com](https://dev.blockscout.com). Use `${VAR}`.                                                    |
+| `etherscan`     | Ethereum explorer | `api_url`      | `https://api.etherscan.io/v2/api`                 | The Etherscan API V2.                                                                                                                                                                  |
+| `etherscan`     | Ethereum explorer | `api_key`      |                                                   | Required. A free Etherscan API key. Use `${VAR}`.                                                                                                                                      |
+| `etherscan`     | BSC explorer      | `api_url`      | `https://api.etherscan.io/v2/api`                 | The Etherscan API V2.                                                                                                                                                                  |
+| `etherscan`     | BSC explorer      | `api_key`      |                                                   | Required. An Etherscan API key of a paid plan: the free plan does not cover BNB Smart Chain. Use `${VAR}`.                                                                             |
+| `coingecko`     | Price provider    | `api_url`      | `https://api.coingecko.com/api/v3`                | The CoinGecko API.                                                                                                                                                                     |
+| `coingecko`     | Price provider    | `demo_api_key` |                                                   | A free CoinGecko Demo key. It gives a higher rate limit. Use `${VAR}`.                                                                                                                 |
+| `coingecko`     | Price provider    | `pro_api_key`  |                                                   | A paid CoinGecko Pro key. The default `api_url` is then `https://pro-api.coingecko.com/api/v3`. Use `${VAR}`.                                                                          |
+| `coinpaprika`   | Price provider    | `api_url`      | `https://api.coinpaprika.com/v1`                  | The CoinPaprika API.                                                                                                                                                                   |
+| `coinpaprika`   | Price provider    | `api_key`      |                                                   | A CoinPaprika API key of a paid plan (pro, business or enterprise). A free plan's key does not work. The default `api_url` is then `https://api-pro.coinpaprika.com/v1`. Use `${VAR}`. |
+| `coinmarketcap` | Price provider    | `api_url`      | `https://pro-api.coinmarketcap.com/public-api/v2` | The CoinMarketCap API without a key.                                                                                                                                                   |
+| `coinmarketcap` | Price provider    | `api_key`      |                                                   | A CoinMarketCap API key. The free Basic plan works. The default `api_url` is then `https://pro-api.coinmarketcap.com/v2`. Use `${VAR}`.                                                |
 
 Any other setting is an error. So the tool never ignores a misspelled setting without a message.
 
@@ -225,7 +225,7 @@ When an API limits your requests, the tool logs a warning one time for each entr
 - TronGrid: add an `api_key`, or set `serial: true`.
 - mempool.space: set `serial: true`, or set `api_url` to your own mempool instance.
 - JSON-RPC: set `serial: true` and a `batch_size`, or set `api_url` to your own node or a provider with an API key.
-- Blockscout: add a free `api_key`, or set `serial: true`.
+- Blockscout: set `serial: true`. If serial mode is already on, run less often.
 - Etherscan: set `serial: true`. If serial mode is already on, run less often, or use a paid Etherscan plan.
 - CoinGecko: add a free Demo key with `demo_api_key`, run less often, or add another provider after it.
 - CoinPaprika: run less often, add an `api_key`, or add another provider after it.
@@ -242,7 +242,9 @@ The run then continues with the next explorer or provider.
 
 ### Ethereum explorers
 
-With no `explorers` for `ethereum`, the tool asks `json-rpc` (a public PublicNode endpoint) first, and `blockscout` if it fails. Neither needs a key. Without a key, Blockscout's public instance allows only a few requests, enough for a daily run with a few accounts. Add a free `api_key` for more.
+With no `explorers` for `ethereum`, the tool asks `json-rpc` (a public PublicNode endpoint). It needs no key. For a backup, add a second explorer after it: `json-rpc` with another node or a provider, `blockscout`, or `etherscan`.
+
+`blockscout` needs a free `api_key` from [dev.blockscout.com](https://dev.blockscout.com). Blockscout's public instances, such as `eth.blockscout.com`, answer no request without a key. With a key, the tool asks Blockscout's hosted API. To use your own Blockscout instance, set its `api_url`. Then the key is optional.
 
 To use your own node, or a provider such as Infura or Alchemy, set `api_url` on `json-rpc`. These providers put the key in the URL, so use `${VAR}` for it:
 
@@ -252,7 +254,8 @@ chains:
     explorers:
       - json-rpc:
           api_url: https://mainnet.infura.io/v3/${INFURA_API_KEY}
-      - blockscout
+      - blockscout:
+          api_key: ${BLOCKSCOUT_API_KEY}
 ```
 
 Some providers count each call in a batch against a limit per second. Infura's free plan allows 500 credits a second. Each balance costs 80 credits, so the plan allows at most 6 calls a second. One wallet's batch is the coin and every token: 13 calls on Ethereum and 16 on BNB Smart Chain. Infura refuses part of the batch, and the tool logs a rate limit. To stay under the limit, use two settings. `batch_size` sends fewer calls in each request, and `serial: true` sends one request a second:
