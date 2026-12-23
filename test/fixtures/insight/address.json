@@ -1,0 +1,41 @@
+{
+  "addrStr": "iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q",
+  "balance": 20,
+  "balanceSat": 2000000000,
+  "totalReceived": 20,
+  "totalReceivedSat": 2000000000,
+  "totalSent": 0,
+  "totalSentSat": 0,
+  "unconfirmedBalance": 0,
+  "unconfirmedBalanceSat": 0,
+  "unconfirmedTxApperances": 0,
+  "txApperances": 2,
+  "identityinfo": {
+    "friendlyname": "Verus.VRSC@",
+    "fullyqualifiedname": "Verus.VRSC@",
+    "identity": {
+      "version": 1,
+      "flags": 0,
+      "primaryaddresses": ["REpxm9bCLMiHRNVPA9unPBWixie7uHFA5C"],
+      "minimumsignatures": 1,
+      "name": "Verus",
+      "identityaddress": "iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q",
+      "parent": "i5w5MuNik5NtLcYmNzcvaoixooEebB6MGV",
+      "systemid": "i5w5MuNik5NtLcYmNzcvaoixooEebB6MGV",
+      "contentmap": {},
+      "revocationauthority": "iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q",
+      "recoveryauthority": "iKo32McR288ZUfyeUGAau6XKQAHapzbY7Q",
+      "privateaddress": "zs1dycegwse0x67qvy2fksukcng3ekkgvly2qwjckj8fxraam33xu2y5jyh3yva0e4ywec9quedcud",
+      "timelock": 0
+    },
+    "status": "active",
+    "canspendfor": false,
+    "cansignfor": false,
+    "blockheight": 800228,
+    "txid": "a00cd2d009474b36874cf492ec2d49a285c83861e1528810a174589f496041ad",
+    "vout": 0
+  },
+  "currencybalances": {
+    "VRSC": 20
+  }
+}

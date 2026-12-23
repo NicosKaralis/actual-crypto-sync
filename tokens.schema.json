@@ -17,7 +17,7 @@
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
-        "enum": ["bitcoin", "bsc", "ethereum", "tron"]
+        "enum": ["bitcoin", "bsc", "ethereum", "tron", "verus"]
       },
       "additionalProperties": {
         "oneOf": [
