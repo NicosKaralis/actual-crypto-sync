@@ -952,7 +952,7 @@ describe('config.example.yml', () => {
     );
     assert.deepEqual(
       config.chains.ethereum?.explorers.map((e) => e.label),
-      ['json-rpc', 'blockscout'],
+      ['json-rpc'],
     );
     assert.deepEqual(
       config.chains.bsc?.explorers.map((e) => e.label),
@@ -994,11 +994,26 @@ accounts:
     assert.equal(config.accounts[1]?.token.contract, '0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE');
   });
 
-  test('json-rpc then blockscout by default, as neither needs a key', () => {
+  test('json-rpc by default, as blockscout and etherscan need a key', () => {
     const config = loadConfig(TEXT, ENV);
     assert.deepEqual(
       config.chains.ethereum?.explorers.map((e) => e.label),
-      ['json-rpc', 'blockscout'],
+      ['json-rpc'],
+    );
+  });
+
+  test('blockscout needs its api_key, or an api_url', () => {
+    assertConfigError(
+      () => loadConfig(`${TEXT}chains:\n  ethereum:\n    explorers: [blockscout]\n`, ENV),
+      "chains.ethereum.explorers[0].blockscout: add a free API key (api_key: ${BLOCKSCOUT_API_KEY}): Blockscout's hosted API answers no request without one",
+    );
+    const config = loadConfig(
+      `${TEXT}chains:\n  ethereum:\n    explorers:\n      - blockscout: { api_url: https://scout.lan/api }\n`,
+      ENV,
+    );
+    assert.deepEqual(
+      config.chains.ethereum?.explorers.map((e) => e.settings),
+      [{ api_url: 'https://scout.lan/api' }],
     );
   });
 

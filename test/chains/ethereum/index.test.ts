@@ -14,7 +14,7 @@ describe('ethereum', () => {
 
   test('three explorers; the two without a key are the default', () => {
     assert.deepEqual(Object.keys(ethereum.explorers), ['json-rpc', 'blockscout', 'etherscan']);
-    assert.deepEqual(ethereum.defaultExplorers, ['json-rpc', 'blockscout']);
+    assert.deepEqual(ethereum.defaultExplorers, ['json-rpc']);
   });
 
   test('accepts the test wallets, and EIP-55 checks mixed case', () => {

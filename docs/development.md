@@ -115,7 +115,7 @@ The end-to-end file ends in `.e2e.ts`, not `.test.ts`, so `npm test` does not ru
   | `TRONGRID_API_KEY`      | `trongrid`                                            |
   | `ETHEREUM_RPC_URL`      | `json-rpc` on Ethereum: a node URL with its key in it |
   | `BSC_RPC_URL`           | `json-rpc` on BNB Smart Chain: the same, for BSC      |
-  | `BLOCKSCOUT_API_KEY`    | `blockscout`                                          |
+  | `BLOCKSCOUT_API_KEY`    | `blockscout`, which needs a key                       |
   | `ETHERSCAN_API_KEY`     | `etherscan` on Ethereum, which needs a key            |
   | `ETHERSCAN_BSC_API_KEY` | `etherscan` on BNB Smart Chain: a paid plan's key     |
   | `COINGECKO_API_KEY`     | `coingecko`, as a Demo key                            |
@@ -175,7 +175,7 @@ An EVM chain needs only a chain file. The address check and the explorers are sh
 
 - `isValidEvmAddress` and `normalizeEvmAddress` (`address.ts`): `0x` and 40 hex digits, with the EIP-55 checksum when the case is mixed.
 - `jsonRpcExplorer({ defaultUrl })` (`jsonrpc.ts`): any JSON-RPC endpoint. Give it a public endpoint with no key.
-- `blockscoutExplorer({ defaultUrl })` (`blockscout.ts`): the chain's public Blockscout instance, up to and including `/api`.
+- `blockscoutExplorer({ chainId })` (`blockscout.ts`): Blockscout's hosted API, with the chain's id. It needs a key. Check that Blockscout covers the chain.
 - `etherscanExplorer({ chainId })` (`etherscan.ts`): Etherscan API V2, with the chain's id. Check that the free tier of Etherscan covers the chain. If it does not, give its key its own variable in the live checks' `KEYS`, as BNB Smart Chain does.
 
 See `src/chains/ethereum/index.ts`, and `src/chains/bsc/index.ts` for a chain with no public Blockscout. The other steps above stay the same. For `CONTRACT_CALLS` in the live checks, add `evmContractCall(<chain>, <public endpoint>)`.

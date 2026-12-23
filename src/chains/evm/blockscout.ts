@@ -3,48 +3,41 @@ import type { Explorer } from '../../types.ts';
 import { accountBalances } from './account-api.ts';
 
 const ID = 'blockscout';
-// The keyed Blockscout API, one URL for every chain, picked by chain_id.
-const KEYED_API_URL = 'https://api.blockscout.com/v2/api';
+// Blockscout's hosted API, one URL for every chain, picked by chain_id.
+const HOSTED_API_URL = 'https://api.blockscout.com/v2/api';
 
 /**
  * Blockscout's Etherscan-style API (`/api?module=account`): one request for
- * the native token and one for each contract. Without a key it asks the
- * chain's public instance (`defaultUrl`, up to and including /api), which
- * allows only a few requests; with a free key, the keyed API.
+ * the native token and one for each contract. The hosted API needs a free
+ * key. The public instances (such as eth.blockscout.com) answer no request
+ * without one. A self-hosted instance (`api_url`, up to and including /api)
+ * can work without a key.
  */
-export function blockscoutExplorer({
-  defaultUrl,
-  chainId,
-}: {
-  defaultUrl: string;
-  chainId: number;
-}): Explorer {
+export function blockscoutExplorer({ chainId }: { chainId: number }): Explorer {
   return {
     id: ID,
     supportsContracts: true,
     settingKeys: ['api_url', 'api_key'],
-    // The free key allows 5 requests a second; one a second also suits the public instances.
+    // The free key allows 5 requests a second; one a second also suits a small instance.
     serialIntervalMs: 1000,
-    rateLimitAdvice(error, { settings, serial }) {
+    rateLimitAdvice(error, { serial }) {
       if (!isRateLimit(error)) {
         return null;
       }
-      const options: string[] = [];
-      if (!settings.api_key) {
-        options.push('add a free API key (api_key: ${BLOCKSCOUT_API_KEY})');
-      }
-      if (!serial) {
-        options.push('set serial: true to send one request at a time');
-      }
-      return options.length > 0
-        ? options.join(', or ')
-        : 'run less often: Blockscout is limiting requests even with an API key and serial mode';
+      return serial
+        ? 'run less often: Blockscout is limiting requests even in serial mode'
+        : 'set serial: true to send one request at a time';
+    },
+    checkSettings(settings) {
+      return settings.api_key || settings.api_url
+        ? null
+        : "add a free API key (api_key: ${BLOCKSCOUT_API_KEY}): Blockscout's hosted API answers no request without one";
     },
     getBalances({ wallet, tokens, settings, fetch }) {
       const key = settings.api_key;
       return accountBalances({
         service: ID,
-        baseUrl: apiUrl(settings, key ? KEYED_API_URL : defaultUrl),
+        baseUrl: apiUrl(settings, HOSTED_API_URL),
         params: key ? { chain_id: String(chainId), apikey: key } : {},
         wallet,
         tokens,
