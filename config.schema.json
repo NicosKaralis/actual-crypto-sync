@@ -298,11 +298,11 @@
           "additionalProperties": false,
           "properties": {
             "explorers": {
-              "description": "The block explorers, in the order the tool tries them: a name, a list of names, or names with their settings. etherscan needs its api_key, so it's never a bare name.",
+              "description": "The block explorers, in the order the tool tries them: a name, a list of names, or names with their settings. blockscout needs its api_key or api_url, and etherscan its api_key, so neither is a bare name.",
               "oneOf": [
                 {
                   "type": "string",
-                  "enum": ["json-rpc", "blockscout"]
+                  "enum": ["json-rpc"]
                 },
                 {
                   "type": "array",
@@ -311,7 +311,7 @@
                     "oneOf": [
                       {
                         "type": "string",
-                        "enum": ["json-rpc", "blockscout"]
+                        "enum": ["json-rpc"]
                       },
                       {
                         "type": "object",
@@ -342,16 +342,16 @@
                             }
                           },
                           "blockscout": {
-                            "type": ["object", "null"],
+                            "type": "object",
                             "additionalProperties": false,
                             "properties": {
                               "api_url": {
                                 "$ref": "#/definitions/setting",
-                                "description": "The API base URL, up to and including /api."
+                                "description": "A self-hosted Blockscout API, up to and including /api. With it, api_key is optional."
                               },
                               "api_key": {
                                 "$ref": "#/definitions/setting",
-                                "description": "Optional: a free Blockscout API key, for the keyed API and its higher limits. Use ${VAR}."
+                                "description": "A free Blockscout API key, for Blockscout's hosted API. Use ${VAR}."
                               },
                               "label": {
                                 "$ref": "#/definitions/label"
@@ -359,7 +359,8 @@
                               "serial": {
                                 "$ref": "#/definitions/serial"
                               }
-                            }
+                            },
+                            "anyOf": [{ "required": ["api_key"] }, { "required": ["api_url"] }]
                           },
                           "etherscan": {
                             "type": "object",

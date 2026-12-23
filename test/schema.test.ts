@@ -237,12 +237,21 @@ describe('the schema and the loader agree on the shape', () => {
             ethereum: {
               explorers: [
                 { 'json-rpc': { api_url: 'https://rpc.example' } },
-                'blockscout',
+                { blockscout: { api_key: '${KEY}' } },
                 { etherscan: { api_key: '${KEY}' } },
               ],
             },
           },
           accounts: [{ name: 'ETH', chain: 'ethereum', token: 'USDC', wallets: ETH_WALLET }],
+        }),
+    ],
+    [
+      'a self-hosted Blockscout without a key',
+      (raw) =>
+        Object.assign(raw, {
+          chains: {
+            ethereum: { explorers: [{ blockscout: { api_url: 'https://scout.lan/api' } }] },
+          },
         }),
     ],
     [
@@ -371,6 +380,17 @@ describe('the schema and the loader agree on the shape', () => {
     [
       'chains: etherscan without its key',
       (raw) => Object.assign(raw, { chains: { ethereum: { explorers: ['etherscan'] } } }),
+    ],
+    [
+      'chains: blockscout without its key or api_url',
+      (raw) => Object.assign(raw, { chains: { ethereum: { explorers: ['blockscout'] } } }),
+    ],
+    [
+      'chains: blockscout with settings but no key or api_url',
+      (raw) =>
+        Object.assign(raw, {
+          chains: { ethereum: { explorers: [{ blockscout: { serial: true } }] } },
+        }),
     ],
     [
       'chains: blockscout on BNB Smart Chain',
