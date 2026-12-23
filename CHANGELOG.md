@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.3.0](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.4...v1.3.0) (2026-12-23)
+
+This release adds a new chain, Verus. Blockscout now needs an API key, because it no longer answers requests without one. Tested with Actual server 26.12.0.
+
+### Features
+
+- **Verus:** VRSC on `R` addresses, and on the `i` addresses of VerusIDs. An account uses it with `chain: verus` and `token: VRSC`. The tool checks the checksum of each address. It does not read shielded `zs` addresses, because their balances are encrypted on the chain. It does not take VerusID names, such as `name@`: use the `i` address of the identity. Two explorers can read the balances. Both count only confirmed transactions:
+  - `verus-rpc`: a Verus node. The default is the public node `api.verus.services`. To use your own node, set `api_url`. The node must run with `addressindex=1`. Put its RPC login in `rpc_user` and `rpc_password`. The tool sends the login in a header, never in the URL.
+  - `insight`: the Insight API of the Verus explorer, or of any Insight instance.
+
+  Without `explorers` for `verus`, the tool asks `verus-rpc` first, then `insight`. Neither needs a key. The price ids of VRSC are `verus-coin` at CoinGecko, `veruscoin` at CoinMarketCap and `vrsc-verus-coin` at CoinPaprika. See [Verus explorers](https://github.com/NicosKaralis/actual-crypto-sync/blob/main/docs/configuration.md#verus-explorers). ([#131](https://github.com/NicosKaralis/actual-crypto-sync/issues/131), [#149](https://github.com/NicosKaralis/actual-crypto-sync/pull/149), [7454e69](https://github.com/NicosKaralis/actual-crypto-sync/commit/7454e697875da244ed2f61ee315504cd1fd8a6bd))
+
+### Bug Fixes
+
+- **Blockscout needs an API key:** Blockscout stopped answering requests without a key. Its public instance `eth.blockscout.com` refused them, so on Ethereum the second default explorer failed on every run. Now `blockscout` needs a free `api_key` from [dev.blockscout.com](https://dev.blockscout.com), or an `api_url` that points to your own Blockscout instance. Without either, the tool stops with a config error. The default Ethereum explorer is now `json-rpc` only. If your config lists `blockscout` without a key, add a key or remove the entry. See [Ethereum explorers](https://github.com/NicosKaralis/actual-crypto-sync/blob/main/docs/configuration.md#ethereum-explorers). ([#146](https://github.com/NicosKaralis/actual-crypto-sync/issues/146), [#148](https://github.com/NicosKaralis/actual-crypto-sync/pull/148), [efa6335](https://github.com/NicosKaralis/actual-crypto-sync/commit/efa6335d84b38644ff3dfa080059417abced0b53))
+- **OpenTelemetry:** the tool now uses the OpenTelemetry SDK 3.2.0 and the OTLP exporters 0.303.0. It used 3.1.2 and 0.302.0. ([#138](https://github.com/NicosKaralis/actual-crypto-sync/pull/138), [d1b8ba2](https://github.com/NicosKaralis/actual-crypto-sync/commit/d1b8ba2df06a2f764d15d3516f120beb56a3863c))
+- **@noble/hashes 2.5.1:** the tool uses this library for the checksum of Ethereum and BNB Smart Chain addresses. It used 2.5.0. ([#140](https://github.com/NicosKaralis/actual-crypto-sync/pull/140), [bc49f73](https://github.com/NicosKaralis/actual-crypto-sync/commit/bc49f7388137583b7df200c8f9e987e791b7ab6b))
+
+### Documentation
+
+- **Verus and Blockscout:** [Supported](https://github.com/NicosKaralis/actual-crypto-sync/blob/main/docs/supported.md) lists Verus, its explorers and the price ids of VRSC. [Configuration](https://github.com/NicosKaralis/actual-crypto-sync/blob/main/docs/configuration.md) tells you about the settings of the Verus explorers, and that Blockscout needs a key. ([#149](https://github.com/NicosKaralis/actual-crypto-sync/pull/149), [f4075e9](https://github.com/NicosKaralis/actual-crypto-sync/commit/f4075e9b2c26b99e53924ace9f905dc07c9a9df6), [#148](https://github.com/NicosKaralis/actual-crypto-sync/pull/148), [cb0f713](https://github.com/NicosKaralis/actual-crypto-sync/commit/cb0f713fd89bd10c39cf96d272555f05febaecd5), [58e06c6](https://github.com/NicosKaralis/actual-crypto-sync/commit/58e06c6eab547c09f0013fd80e4a033f76d7c6a0))
+- **The roadmap:** Bitcoin xpub and zpub left "Later" in [ROADMAP.md](https://github.com/NicosKaralis/actual-crypto-sync/blob/main/ROADMAP.md). It is planned for a next version. ([#147](https://github.com/NicosKaralis/actual-crypto-sync/pull/147), [1489ae0](https://github.com/NicosKaralis/actual-crypto-sync/commit/1489ae083df24149a614ceff9a74230328f143cd))
+
+### Image and releases
+
+- **Node.js 26.15.1:** the image now uses Node.js 26.15.1. It used 26.15.0. ([#143](https://github.com/NicosKaralis/actual-crypto-sync/pull/143), [e95d401](https://github.com/NicosKaralis/actual-crypto-sync/commit/e95d401667a2434ff4c6ae2fa23ce5237e0e2faf))
+
+### For contributors
+
+- **Live checks for Verus:** the live checks read the public `Verus@` identity and its primary `R` address with both Verus explorers. They no longer call Blockscout without a key. ([#149](https://github.com/NicosKaralis/actual-crypto-sync/pull/149), [0a2a87f](https://github.com/NicosKaralis/actual-crypto-sync/commit/0a2a87fc7f48bb4be12e662e2368385c9d34fa30), [#148](https://github.com/NicosKaralis/actual-crypto-sync/pull/148))
+
+See the [README](https://github.com/NicosKaralis/actual-crypto-sync#readme) to get started, and the [docs](https://github.com/NicosKaralis/actual-crypto-sync/tree/main/docs) for each setting.
+
 ## [1.2.4](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.3...v1.2.4) (2026-12-15)
 
 This release updates the dependencies and the Node.js image. The weekly live checks pass again: CoinPaprika now lists USDD on Ethereum, and the checks now expect it. The price of USDD does not change. ([#134](https://github.com/NicosKaralis/actual-crypto-sync/issues/134)) Tested with Actual server 26.12.0.
