@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.1](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.3.0...v1.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update actual to v27 ([651979d](https://github.com/NicosKaralis/actual-crypto-sync/commit/651979d0e3f0e0a8c82b411a5a04aa0c4efd4c14))
+* **deps:** update actual to v27 ([#155](https://github.com/NicosKaralis/actual-crypto-sync/issues/155)) ([056f715](https://github.com/NicosKaralis/actual-crypto-sync/commit/056f7158bc31b75bee2aed52906bb6bf08a5e4f6))
+* **deps:** update actual to v27 (main) ([056f715](https://github.com/NicosKaralis/actual-crypto-sync/commit/056f7158bc31b75bee2aed52906bb6bf08a5e4f6))
+
 ## [1.3.0](https://github.com/NicosKaralis/actual-crypto-sync/compare/v1.2.4...v1.3.0) (2026-12-23)
 
 This release adds a new chain, Verus. Blockscout now needs an API key, because it no longer answers requests without one. Tested with Actual server 26.12.0.
