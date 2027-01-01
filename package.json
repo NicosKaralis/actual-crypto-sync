@@ -29,7 +29,7 @@
     "dev:down": "docker compose -f dev/compose.yml down"
   },
   "dependencies": {
-    "@actual-app/api": "26.12.0",
+    "@actual-app/api": "27.1.0",
     "@grpc/grpc-js": "1.14.7",
     "@noble/hashes": "2.5.1",
     "@opentelemetry/api": "1.10.0",
